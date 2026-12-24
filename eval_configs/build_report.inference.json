@@ -1,0 +1,142 @@
+{
+  "inference_contract_only": true,
+  "framework": "AlphaVLADataEngine",
+  "effective_model_config": {
+    "name": "AlphaVLADataEngine",
+    "prompt_template": "{instruction}",
+    "num_inference_steps": 10,
+    "execution_horizon": 15,
+    "qwenvl": {
+      "family": "qwen3_vl",
+      "base_vlm": "Qwen/Qwen3-VL-4B-Instruct",
+      "attn_implementation": "flash_attention_2",
+      "use_fast_image_processor": true,
+      "gradient_checkpointing": false,
+      "cuda_graph": {
+        "enabled": false,
+        "vision": false
+      }
+    },
+    "action_model": {
+      "action_dim": 80,
+      "action_horizon": 50,
+      "future_action_window_size": 49,
+      "past_action_window_size": 0,
+      "head_type": "layerwise_fm",
+      "diffusion_model_cfg": {
+        "num_layers": 16,
+        "interleave_self_attention": true
+      },
+      "cuda_graph": {
+        "enabled": false
+      },
+      "dit_plugins": {
+        "condition_attention": {
+          "enabled": false
+        }
+      },
+      "strict_dim_mask": true,
+      "frame_flag": {
+        "enabled": true
+      },
+      "camera_pe": {
+        "enabled": true,
+        "dims": 32,
+        "synthetic_poses": "off"
+      }
+    },
+    "state": {
+      "mode": "C",
+      "state_dim": 80
+    },
+    "harness": {
+      "mode": null
+    },
+    "icl": {
+      "enabled": false
+    },
+    "memory": {
+      "enabled": false
+    },
+    "sensors": {
+      "enabled": false
+    },
+    "data_engine_adapter": {
+      "normalization": "data_engine",
+      "norm_stats_path": null,
+      "camera_policy": "available",
+      "instruction_fallback": "task",
+      "state": {
+        "enabled": true,
+        "mode": "C",
+        "stats_path": null,
+        "stats_sha256": null
+      },
+      "gripper_action_invert": []
+    },
+    "subtask_supervision": {
+      "mode": "embedding"
+    },
+    "context": {
+      "layer_map": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "fast": {
+      "enabled": true,
+      "supervise": false,
+      "tokenizer_path": "unused",
+      "vocab_size": 2048,
+      "max_tokens": 320
+    }
+  },
+  "data_engine": {
+    "resolved_loading_config": {
+      "schema_version": 1,
+      "unit": "window",
+      "core": {
+        "eef_delta_reference": "sequential",
+        "max_image_pixels": 90000,
+        "observation_history": {
+          "interval": 2,
+          "length": 4,
+          "padding": "repeat_first",
+          "sparse": {
+            "camera": "observation.images.robot0_agentview_left",
+            "include_initial_frame": true,
+            "interval": 50,
+            "max_image_pixels": 16385,
+            "num_frames": 12
+          }
+        },
+        "sources": [
+          {
+            "id": "robocasa_pretrain",
+            "adapter": "robocasa_camera80_v1",
+            "embodiment_id": "panda_omron",
+            "robocasa_vector_layout": "native"
+          }
+        ]
+      },
+      "loader": {
+        "horizon": 50
+      },
+      "preprocessing": {
+        "config": {
+          "cameras": [
+            "observation.images.robot0_agentview_left",
+            "observation.images.robot0_agentview_right",
+            "observation.images.robot0_eye_in_hand"
+          ]
+        }
+      }
+    }
+  }
+}

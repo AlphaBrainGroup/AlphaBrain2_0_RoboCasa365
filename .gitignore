@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+/.venv-infer/
+/.venv-eval/
+/third_party/
+/eval_outputs/
+/Qwen/
+weights/
+checkpoints/
+*.safetensors
+*.tar
+*.tar.gz
+*.log

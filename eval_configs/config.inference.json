@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "run_id": "alphabrain2_0_robocasa365",
+  "output_root_dir": "./output",
+  "output_dir": "./output",
+  "framework": {
+    "name": "AlphaVLADataEngine",
+    "prompt_template": "{instruction}",
+    "num_inference_steps": 10,
+    "execution_horizon": 15,
+    "qwenvl": {
+      "family": "qwen3_vl",
+      "base_vlm": "Qwen/Qwen3-VL-4B-Instruct",
+      "attn_implementation": "flash_attention_2",
+      "use_fast_image_processor": true,
+      "gradient_checkpointing": false,
+      "cuda_graph": {
+        "enabled": false,
+        "vision": false
+      }
+    },
+    "action_model": {
+      "action_dim": 80,
+      "action_horizon": 50,
+      "future_action_window_size": 49,
+      "past_action_window_size": 0,
+      "head_type": "layerwise_fm",
+      "diffusion_model_cfg": {
+        "num_layers": 16,
+        "interleave_self_attention": true
+      },
+      "cuda_graph": {
+        "enabled": false
+      },
+      "dit_plugins": {
+        "condition_attention": {
+          "enabled": false
+        }
+      },
+      "strict_dim_mask": true,
+      "frame_flag": {
+        "enabled": true
+      },
+      "camera_pe": {
+        "enabled": true,
+        "dims": 32,
+        "synthetic_poses": "off"
+      }
+    },
+    "state": {
+      "mode": "C",
+      "state_dim": 80
+    },
+    "harness": {
+      "mode": null
+    },
+    "icl": {
+      "enabled": false
+    },
+    "memory": {
+      "enabled": false
+    },
+    "sensors": {
+      "enabled": false
+    },
+    "data_engine_adapter": {
+      "normalization": "data_engine",
+      "norm_stats_path": null,
+      "camera_policy": "available",
+      "instruction_fallback": "task",
+      "state": {
+        "enabled": true,
+        "mode": "C",
+        "stats_path": null,
+        "stats_sha256": null
+      },
+      "gripper_action_invert": []
+    },
+    "subtask_supervision": {
+      "mode": "embedding"
+    },
+    "context": {
+      "layer_map": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "fast": {
+      "enabled": true,
+      "supervise": false,
+      "tokenizer_path": "unused",
+      "vocab_size": 2048,
+      "max_tokens": 320
+    }
+  },
+  "datasets": {
+    "vla_data": {
+      "data_engine": {
+        "project_root": "./code",
+        "cameras": [
+          "observation.images.robot0_agentview_left",
+          "observation.images.robot0_agentview_right",
+          "observation.images.robot0_eye_in_hand"
+        ],
+        "overrides": {
+          "preprocessing": {
+            "config": {
+              "model_path": "Qwen/Qwen3-VL-4B-Instruct",
+              "cameras": [
+                "observation.images.robot0_agentview_left",
+                "observation.images.robot0_agentview_right",
+                "observation.images.robot0_eye_in_hand"
+              ],
+              "prompt_template": "{instruction}",
+              "use_fast": true,
+              "state": {
+                "enabled": true,
+                "mode": "C",
+                "stats_path": null,
+                "stats_sha256": null
+              },
+              "normalization": "data_engine",
+              "camera_policy": "available",
+              "instruction_fallback": "task",
+              "camera_geometry": {
+                "frame_flag": true,
+                "camera_pe": true,
+                "synthetic_poses": "off"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

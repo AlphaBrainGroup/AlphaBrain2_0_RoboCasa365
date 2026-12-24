@@ -1,0 +1,20 @@
+# RoboCasa365 simulator & rollout client environment (Python 3.12, headless EGL)
+# See EVALUATION.md for the editable RoboSuite installation and the pinned
+# RoboCasa source tree. The evaluation path does not use LeRobot.
+mujoco==3.3.1
+numpy==2.2.5
+scipy==1.15.3
+pillow==11.3.0
+imageio==2.37.3
+imageio-ffmpeg==0.6.0
+websockets==15.0.1
+msgpack==1.1.1
+gymnasium==1.2.3
+h5py==3.16.0
+lxml==6.2.1
+termcolor==3.3.0
+tqdm==4.67.1
+pyyaml==6.0.3
+numba==0.61.2
+PyOpenGL
+packaging

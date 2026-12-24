@@ -1,0 +1,257 @@
+{
+  "robocasa_version": "1.0.1",
+  "robocasa_commit": "4f8a2980def75a55dff96b990745b83540425f09",
+  "split": "pretrain",
+  "tasks": [
+    {
+      "task": "CloseBlenderLid",
+      "horizon": 900,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "CloseFridge",
+      "horizon": 900,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "CloseToasterOvenDoor",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "CoffeeSetupMug",
+      "horizon": 600,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "NavigateKitchen",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "OpenCabinet",
+      "horizon": 1050,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "OpenDrawer",
+      "horizon": 750,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "OpenStandMixerHead",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "PickPlaceCounterToCabinet",
+      "horizon": 750,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "PickPlaceCounterToStove",
+      "horizon": 600,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "PickPlaceDrawerToCounter",
+      "horizon": 750,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "PickPlaceSinkToCounter",
+      "horizon": 900,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "PickPlaceToasterToCounter",
+      "horizon": 600,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "SlideDishwasherRack",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "TurnOffStove",
+      "horizon": 750,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "TurnOnElectricKettle",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "TurnOnMicrowave",
+      "horizon": 450,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "TurnOnSinkFaucet",
+      "horizon": 600,
+      "group": "atomic_seen"
+    },
+    {
+      "task": "DeliverStraw",
+      "horizon": 2550,
+      "group": "composite_seen"
+    },
+    {
+      "task": "GetToastedBread",
+      "horizon": 3000,
+      "group": "composite_seen"
+    },
+    {
+      "task": "KettleBoiling",
+      "horizon": 1500,
+      "group": "composite_seen"
+    },
+    {
+      "task": "LoadDishwasher",
+      "horizon": 1800,
+      "group": "composite_seen"
+    },
+    {
+      "task": "PackIdenticalLunches",
+      "horizon": 3900,
+      "group": "composite_seen"
+    },
+    {
+      "task": "PreSoakPan",
+      "horizon": 2400,
+      "group": "composite_seen"
+    },
+    {
+      "task": "PrepareCoffee",
+      "horizon": 1800,
+      "group": "composite_seen"
+    },
+    {
+      "task": "RinseSinkBasin",
+      "horizon": 1350,
+      "group": "composite_seen"
+    },
+    {
+      "task": "ScrubCuttingBoard",
+      "horizon": 1200,
+      "group": "composite_seen"
+    },
+    {
+      "task": "SearingMeat",
+      "horizon": 4350,
+      "group": "composite_seen"
+    },
+    {
+      "task": "SetUpCuttingStation",
+      "horizon": 2400,
+      "group": "composite_seen"
+    },
+    {
+      "task": "StackBowlsCabinet",
+      "horizon": 2100,
+      "group": "composite_seen"
+    },
+    {
+      "task": "SteamInMicrowave",
+      "horizon": 2100,
+      "group": "composite_seen"
+    },
+    {
+      "task": "StirVegetables",
+      "horizon": 2400,
+      "group": "composite_seen"
+    },
+    {
+      "task": "StoreLeftoversInBowl",
+      "horizon": 2550,
+      "group": "composite_seen"
+    },
+    {
+      "task": "WashLettuce",
+      "horizon": 1650,
+      "group": "composite_seen"
+    },
+    {
+      "task": "ArrangeBreadBasket",
+      "horizon": 4350,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "ArrangeTea",
+      "horizon": 2250,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "BreadSelection",
+      "horizon": 1950,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "CategorizeCondiments",
+      "horizon": 1650,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "CuttingToolSelection",
+      "horizon": 1200,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "GarnishPancake",
+      "horizon": 2700,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "GatherTableware",
+      "horizon": 2250,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "HeatKebabSandwich",
+      "horizon": 2700,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "MakeIceLemonade",
+      "horizon": 3000,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "PanTransfer",
+      "horizon": 1800,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "PortionHotDogs",
+      "horizon": 2250,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "RecycleBottlesByType",
+      "horizon": 2850,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "SeparateFreezerRack",
+      "horizon": 2400,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "WaffleReheat",
+      "horizon": 4050,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "WashFruitColander",
+      "horizon": 3150,
+      "group": "composite_unseen"
+    },
+    {
+      "task": "WeighIngredients",
+      "horizon": 3000,
+      "group": "composite_unseen"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model_name": "AlphaBrain2.0",
+  "submitter": "AI² Robotics XLab",
+  "benchmark": "RoboCasa365",
+  "robocasa_version": "1.0.1",
+  "scene_split": "pretrain",
+  "task_count": 50,
+  "trials_per_task": 30,
+  "camera_order": [
+    "left",
+    "right",
+    "wrist"
+  ],
+  "observation_history": {
+    "mode": "sparse12",
+    "include_initial_frame": true,
+    "relative_steps": [
+      -6,
+      -4,
+      -2,
+      0
+    ]
+  },
+  "multiscale_video": {
+    "input_rgb": 256,
+    "paired_edges": [
+      256,
+      384
+    ],
+    "resample": "bicubic"
+  },
+  "action_horizon": 50,
+  "execution_steps": 15,
+  "denoising_steps": 10
+}
